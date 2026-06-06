@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from 'react';
-import { Calculator, User, BookOpen, GraduationCap } from 'lucide-react';
+import { Calculator, User, BookOpen, Award } from 'lucide-react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import LottieLoader from './LottieLoader';
@@ -10,14 +10,13 @@ const glassInput = "w-full bg-white/50 border border-slate-200/60 rounded-xl px-
 
 export default function PredictorForm() {
   const router = useRouter();
-  const [mode, setMode] = useState<'general' | 'college'>('general');
   const [name, setName] = useState('');
   const [maths, setMaths] = useState<number | ''>('');
   const [physics, setPhysics] = useState<number | ''>('');
   const [chemistry, setChemistry] = useState<number | ''>('');
+  const [rank, setRank] = useState<number | ''>('');
   const [community, setCommunity] = useState('BC');
   const [isNavigating, setIsNavigating] = useState(false);
-  const [collegeName, setCollegeName] = useState('');
 
   const calculateCutoff = () => {
     const m = Number(maths) || 0;
@@ -29,7 +28,6 @@ export default function PredictorForm() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!name || maths === '' || physics === '' || chemistry === '') return;
-    if (mode === 'college' && !collegeName.trim()) return;
 
     setIsNavigating(true);
 
@@ -40,14 +38,15 @@ export default function PredictorForm() {
       physics: physics.toString(),
       chemistry: chemistry.toString(),
       community,
-      cutoff: cutoff.toString()
+      cutoff: cutoff.toString(),
+      view: 'general'
     });
 
-    if (mode === 'college') {
-      params.append('college', collegeName.trim());
+    if (rank !== '') {
+      params.append('rank', rank.toString());
     }
 
-    router.push(`/?${params.toString()}`);
+    router.push(`/dashboard?${params.toString()}`);
   };
 
   return (
@@ -71,23 +70,6 @@ export default function PredictorForm() {
 
         <h2 className="text-xl sm:text-2xl font-bold text-slate-900">Enter Your Details</h2>
         <p className="text-slate-600 mt-2">Calculate cutoff and predict your admission chances</p>
-      </div>
-
-      <div className="flex bg-slate-100 rounded-xl p-1 mb-6 relative z-10 border border-slate-200/60">
-        <button
-          type="button"
-          onClick={() => setMode('general')}
-          className={`flex-1 py-2.5 text-sm font-semibold rounded-lg transition-all ${mode === 'general' ? 'bg-blue-600 text-white shadow-md' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/50'}`}
-        >
-          General Prediction
-        </button>
-        <button
-          type="button"
-          onClick={() => setMode('college')}
-          className={`flex-1 py-2.5 text-sm font-semibold rounded-lg transition-all ${mode === 'college' ? 'bg-blue-600 text-white shadow-md' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/50'}`}
-        >
-          Specific College
-        </button>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-6 relative z-10">
@@ -168,21 +150,19 @@ export default function PredictorForm() {
             </select>
           </div>
 
-          {mode === 'college' && (
-            <div className="space-y-2 md:col-span-2">
-              <label className="text-sm font-medium text-slate-700 flex items-center gap-2">
-                <GraduationCap className="w-4 h-4 text-emerald-400" /> Target College Name
-              </label>
-              <input
-                type="text"
-                required={mode === 'college'}
-                value={collegeName}
-                onChange={(e) => setCollegeName(e.target.value)}
-                className={glassInput}
-                placeholder="e.g. Anna University, PSG, SSN"
-              />
-            </div>
-          )}
+          <div className="space-y-2 md:col-span-2">
+            <label className="text-sm font-medium text-slate-700 flex items-center gap-2">
+              <Award className="w-4 h-4 text-amber-400" /> Expected TNEA Rank (Optional)
+            </label>
+            <input
+              type="number"
+              min="1"
+              value={rank}
+              onChange={(e) => setRank(Number(e.target.value))}
+              className={glassInput}
+              placeholder="e.g. 5000"
+            />
+          </div>
         </div>
 
         <div className="p-4 rounded-2xl bg-blue-100/50 border border-blue-500/20 flex items-center justify-between mt-6">
@@ -197,9 +177,10 @@ export default function PredictorForm() {
           className="w-full py-3 sm:py-4 rounded-xl bg-gradient-to-r from-blue-600 to-emerald-500 text-white font-bold text-base sm:text-lg shadow-lg shadow-blue-500/30 hover:shadow-emerald-500/50 hover:-translate-y-1 transition-all duration-300 flex items-center justify-center gap-2"
         >
           <Calculator className="w-5 h-5" />
-          Predict My Colleges
+          Enter Portal
         </button>
       </form>
     </div>
   );
 }
+

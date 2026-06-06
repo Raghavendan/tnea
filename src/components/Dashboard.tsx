@@ -39,7 +39,7 @@ export default function Dashboard({ data }: { data: DashboardData }) {
   const gaugeData = [{ name: 'Odds', value: admissionOdds, fill: 'url(#colorUv)' }];
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-12 gap-6 relative">
+    <div className="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-6 relative min-w-0">
       {/* Decorative ambient light */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-blue-500/10 rounded-full blur-[120px] pointer-events-none" />
 
@@ -74,9 +74,9 @@ export default function Dashboard({ data }: { data: DashboardData }) {
       <div className={`md:col-span-5 p-5 sm:p-8 flex flex-col items-center justify-center relative overflow-hidden ${glassCard}`}>
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-blue-500/10 via-transparent to-transparent opacity-60" />
 
-        <div className="text-center mb-6 relative z-10 w-full flex justify-between items-start">
-          <div className="text-left flex-1 pr-4">
-            <h2 className="text-lg font-semibold text-slate-800">
+        <div className="text-center mb-4 sm:mb-6 relative z-10 w-full flex justify-between items-start">
+          <div className="text-left flex-1 pr-2 sm:pr-4 min-w-0">
+            <h2 className="text-base sm:text-lg font-semibold text-slate-800 truncate">
               {data.isCollegeSearch ? 'Best Branch Odds' : 'Top Match Odds'}
             </h2>
             <p className="text-sm text-slate-600 truncate w-full" title={`${topMatch.college} - ${topMatch.branch}`}>
@@ -123,10 +123,10 @@ export default function Dashboard({ data }: { data: DashboardData }) {
 
       {/* Recent Trends Panel (Col-span 4) */}
       <div className={`md:col-span-4 p-5 sm:p-6 flex flex-col relative overflow-hidden ${glassCard}`}>
-        <div className="flex justify-between items-center mb-6">
-          <div>
-            <h2 className="text-lg font-semibold text-slate-800">Cutoff Trends</h2>
-            <p className="text-sm text-slate-600">CS & Engineering</p>
+        <div className="flex justify-between items-center mb-4 sm:mb-6">
+          <div className="min-w-0">
+            <h2 className="text-base sm:text-lg font-semibold text-slate-800 truncate">Cutoff Trends</h2>
+            <p className="text-xs sm:text-sm text-slate-600 truncate">CS & Engineering</p>
           </div>
           <TrendingUp className="w-5 h-5 text-slate-400" />
         </div>
@@ -150,23 +150,23 @@ export default function Dashboard({ data }: { data: DashboardData }) {
       {/* Prediction Data Table (Col-span 12) */}
       <div className={`md:col-span-12 p-1 relative overflow-hidden ${glassCard}`}>
         <div className="p-4 sm:p-6 md:p-8">
-          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 gap-4">
-            <div>
-              <h2 className="text-xl font-bold text-slate-900 tracking-wide">
+          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-4">
+            <div className="min-w-0 w-full">
+              <h2 className="text-lg sm:text-xl font-bold text-slate-900 tracking-wide truncate">
                 {data.isCollegeSearch ? `Predictions for ${data.searchedCollege}` : 'College Predictions'}
               </h2>
-              <p className="text-sm text-slate-600 mt-1">Based on community category and previous year data.</p>
+              <p className="text-xs sm:text-sm text-slate-600 mt-1 line-clamp-2">Based on community category and previous year data.</p>
             </div>
             <button
               onClick={() => setShowAll(!showAll)}
-              className="px-5 py-2.5 rounded-xl bg-slate-100 border border-slate-200/60 hover:bg-slate-200 text-sm font-medium text-slate-800 transition-colors flex items-center gap-2"
+              className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-slate-100 border border-slate-200/60 hover:bg-slate-200 text-sm font-medium text-slate-800 transition-colors flex items-center justify-center gap-2"
             >
               {showAll ? "Show Less" : "View All Matches"} <ChevronRight className={`w-4 h-4 transition-transform ${showAll ? 'rotate-90' : ''}`} />
             </button>
           </div>
 
-          <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse min-w-[700px]">
+          <div className="overflow-x-auto -mx-4 sm:mx-0 px-4 sm:px-0">
+            <table className="w-full text-left border-collapse min-w-[600px] sm:min-w-[700px]">
               <thead>
                 <tr className="border-b border-slate-200 text-slate-600 text-sm">
                   <th className="pb-4 font-medium pl-2">College Name</th>
