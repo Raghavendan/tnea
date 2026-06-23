@@ -5,6 +5,7 @@ import { Calculator, User, BookOpen, Award } from 'lucide-react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import LottieLoader from './LottieLoader';
+import tneaData from '@/utils/tnea_static_data.json';
 
 const glassInput = "w-full bg-white/50 border border-slate-200/60 rounded-xl px-4 py-3 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500/50 transition-all";
 
@@ -17,6 +18,9 @@ export default function PredictorForm() {
   const [rank, setRank] = useState<number | ''>('');
   const [community, setCommunity] = useState('BC');
   const [isNavigating, setIsNavigating] = useState(false);
+  const [district, setDistrict] = useState('');
+  const [college, setCollege] = useState('');
+  const [branch, setBranch] = useState('');
 
   const calculateCutoff = () => {
     const m = Number(maths) || 0;
@@ -38,12 +42,21 @@ export default function PredictorForm() {
       physics: physics.toString(),
       chemistry: chemistry.toString(),
       community,
-      cutoff: cutoff.toString(),
+      cutoff: cutoff.toFixed(2),
       view: 'general'
     });
 
     if (rank !== '') {
       params.append('rank', rank.toString());
+    }
+    if (district) {
+      params.append('district', district);
+    }
+    if (college) {
+      params.append('college', college);
+    }
+    if (branch) {
+      params.append('branch', branch);
     }
 
     router.push(`/dashboard?${params.toString()}`);
@@ -97,7 +110,7 @@ export default function PredictorForm() {
               required
               min="0" max="100"
               value={maths}
-              onChange={(e) => setMaths(Number(e.target.value))}
+              onChange={(e) => setMaths(e.target.value === '' ? '' : Number(e.target.value))}
               className={glassInput}
               placeholder="0-100"
             />
@@ -112,7 +125,7 @@ export default function PredictorForm() {
               required
               min="0" max="100"
               value={physics}
-              onChange={(e) => setPhysics(Number(e.target.value))}
+              onChange={(e) => setPhysics(e.target.value === '' ? '' : Number(e.target.value))}
               className={glassInput}
               placeholder="0-100"
             />
@@ -127,7 +140,7 @@ export default function PredictorForm() {
               required
               min="0" max="100"
               value={chemistry}
-              onChange={(e) => setChemistry(Number(e.target.value))}
+              onChange={(e) => setChemistry(e.target.value === '' ? '' : Number(e.target.value))}
               className={glassInput}
               placeholder="0-100"
             />
@@ -150,6 +163,53 @@ export default function PredictorForm() {
             </select>
           </div>
 
+          <div className="space-y-2">
+            <label className="text-sm font-medium text-slate-700">District (Optional)</label>
+            <select
+              value={district}
+              onChange={(e) => setDistrict(e.target.value)}
+              className={`${glassInput} appearance-none`}
+            >
+              <option value="" className="bg-white text-slate-900">All Districts</option>
+              {tneaData.districts.map((d: string) => (
+                <option key={d} value={d} className="bg-white text-slate-900">{d}</option>
+              ))}
+            </select>
+          </div>
+
+          <div className="space-y-2">
+            <label className="text-sm font-medium text-slate-700">Preferred Branch (Optional)</label>
+            <select
+              value={branch}
+              onChange={(e) => setBranch(e.target.value)}
+              className={`${glassInput} appearance-none`}
+            >
+              <option value="" className="bg-white text-slate-900">All Branches</option>
+              {tneaData.branches.map((b: { code: string, name: string }) => (
+                <option key={b.code} value={b.code} className="bg-white text-slate-900">
+                  {b.code} - {b.name}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="space-y-2 md:col-span-2">
+            <label className="text-sm font-medium text-slate-700">Preferred College (Optional)</label>
+            <input
+              type="text"
+              list="colleges-datalist"
+              value={college}
+              onChange={(e) => setCollege(e.target.value)}
+              className={glassInput}
+              placeholder="Search or select a college..."
+            />
+            <datalist id="colleges-datalist">
+              {tneaData.colleges.map((c: string) => (
+                <option key={c} value={c} />
+              ))}
+            </datalist>
+          </div>
+
           <div className="space-y-2 md:col-span-2">
             <label className="text-sm font-medium text-slate-700 flex items-center gap-2">
               <Award className="w-4 h-4 text-amber-400" /> Expected TNEA Rank (Optional)
@@ -158,7 +218,7 @@ export default function PredictorForm() {
               type="number"
               min="1"
               value={rank}
-              onChange={(e) => setRank(Number(e.target.value))}
+              onChange={(e) => setRank(e.target.value === '' ? '' : Number(e.target.value))}
               className={glassInput}
               placeholder="e.g. 5000"
             />

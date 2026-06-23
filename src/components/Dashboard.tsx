@@ -7,8 +7,16 @@ import {
 } from 'recharts';
 import { User, BookOpen, Target, TrendingUp, ChevronRight, Activity, MapPin } from 'lucide-react';
 
-// Common classes for the antigravity effect
 const glassCard = "bg-white/70 backdrop-blur-xl border border-slate-200/60 rounded-3xl shadow-[0_30px_60px_-15px_rgba(0,0,0,0.1),_0_0_40px_-10px_rgba(59,130,246,0.1)] transition-all duration-500 ease-out hover:-translate-y-2 hover:shadow-[0_40px_70px_-15px_rgba(0,0,0,0.2),_0_0_60px_-15px_rgba(59,130,246,0.2)] hover:border-slate-300/60 text-slate-900";
+
+export interface PredictionItem {
+  id: string;
+  college: string;
+  branch: string;
+  previousCutoff: number;
+  previousRank?: number;
+  status: string;
+}
 
 export interface DashboardData {
   studentProfile: {
@@ -25,18 +33,19 @@ export interface DashboardData {
   };
   admissionOdds: number;
   trendsData: { name: string; '2024': number; '2025'?: number }[];
-  predictions: { id: number; college: string; branch: string; previousCutoff: number; status: string }[];
+  safeChoices: PredictionItem[];
+  ambitiousChoices: PredictionItem[];
   isCollegeSearch?: boolean;
   searchedCollege?: string;
 }
 
 export default function Dashboard({ data }: { data: DashboardData }) {
-  const { studentProfile, topMatch, admissionOdds, trendsData, predictions } = data;
-  const [showAll, setShowAll] = useState(false);
-
-  const visiblePredictions = showAll ? predictions : predictions.slice(0, 10);
+  const { studentProfile, topMatch, admissionOdds, trendsData, safeChoices = [], ambitiousChoices = [] } = data;
+  const [showAllSafe, setShowAllSafe] = useState(false);
+  const [showAllAmbitious, setShowAllAmbitious] = useState(false);
 
   const gaugeData = [{ name: 'Odds', value: admissionOdds, fill: 'url(#colorUv)' }];
+  const isRank = data.searchedCollege?.startsWith('Rank:') || false;
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-6 relative min-w-0">
@@ -62,10 +71,10 @@ export default function Dashboard({ data }: { data: DashboardData }) {
         <div className="flex-grow flex flex-col items-center justify-center p-6 bg-slate-50/50 rounded-2xl border border-slate-100">
           <p className="text-sm text-slate-600 mb-2">Calculated Cutoff</p>
           <div className="flex items-center gap-4">
-            <h3 className="text-4xl sm:text-5xl font-black bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-emerald-400">
+            <h3 className="text-4xl sm:text-5xl font-black bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-emerald-600">
               {studentProfile.cutoff}
             </h3>
-            <Target className="w-8 h-8 text-emerald-400/50" />
+            <Target className="w-8 h-8 text-emerald-500/50" />
           </div>
         </div>
       </div>
@@ -116,7 +125,7 @@ export default function Dashboard({ data }: { data: DashboardData }) {
           </ResponsiveContainer>
           <div className="absolute inset-0 flex flex-col items-center justify-center mt-12 pointer-events-none">
             <span className="text-4xl sm:text-5xl font-black text-slate-900 drop-shadow-[0_0_15px_rgba(0,0,0,0.1)]">{admissionOdds}%</span>
-            <span className="text-sm text-blue-700 font-medium tracking-widest uppercase mt-2">Favorable</span>
+            <span className="text-sm text-blue-700 font-medium tracking-widest uppercase mt-2">Chances</span>
           </div>
         </div>
       </div>
@@ -147,36 +156,91 @@ export default function Dashboard({ data }: { data: DashboardData }) {
         </div>
       </div>
 
-      {/* Prediction Data Table (Col-span 12) */}
-      <div className={`md:col-span-12 p-1 relative overflow-hidden ${glassCard}`}>
-        <div className="p-4 sm:p-6 md:p-8">
-          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-4">
-            <div className="min-w-0 w-full">
-              <h2 className="text-lg sm:text-xl font-bold text-slate-900 tracking-wide truncate">
-                {data.isCollegeSearch ? `Predictions for ${data.searchedCollege}` : 'College Predictions'}
-              </h2>
-              <p className="text-xs sm:text-sm text-slate-600 mt-1 line-clamp-2">Based on community category and previous year data.</p>
-            </div>
-            <button
-              onClick={() => setShowAll(!showAll)}
-              className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-slate-100 border border-slate-200/60 hover:bg-slate-200 text-sm font-medium text-slate-800 transition-colors flex items-center justify-center gap-2"
-            >
-              {showAll ? "Show Less" : "View All Matches"} <ChevronRight className={`w-4 h-4 transition-transform ${showAll ? 'rotate-90' : ''}`} />
-            </button>
-          </div>
+      {/* Ambitious Choices Table (Col-span 12) */}
+      <div className="md:col-span-12">
+        <PredictionsTable
+          title={data.isCollegeSearch ? `Ambitious Choices for ${data.searchedCollege}` : 'Ambitious Choices'}
+          subtitle="Cutoff score for these choices was slightly higher than yours last year. You have a chance, but it is a stretch (Chances < 80%)."
+          choices={ambitiousChoices}
+          showAll={showAllAmbitious}
+          onToggleShowAll={() => setShowAllAmbitious(!showAllAmbitious)}
+          isRank={isRank}
+          statusType="Low"
+        />
+      </div>
 
+      {/* Safe Choices Table (Col-span 12) */}
+      <div className="md:col-span-12">
+        <PredictionsTable
+          title={data.isCollegeSearch ? `Safe Choices for ${data.searchedCollege}` : 'Safe Choices'}
+          subtitle="Your cutoff score meets or exceeds the required threshold for these choices. You have a very strong chance of admission (Chances ≥ 80%)."
+          choices={safeChoices}
+          showAll={showAllSafe}
+          onToggleShowAll={() => setShowAllSafe(!showAllSafe)}
+          isRank={isRank}
+          statusType="High"
+        />
+      </div>
+    </div>
+  );
+}
+
+function PredictionsTable({
+  title,
+  subtitle,
+  choices,
+  showAll,
+  onToggleShowAll,
+  isRank,
+  statusType
+}: {
+  title: string;
+  subtitle: string;
+  choices: PredictionItem[];
+  showAll: boolean;
+  onToggleShowAll: () => void;
+  isRank: boolean;
+  statusType: 'High' | 'Low';
+}) {
+  const visibleChoices = showAll ? choices : choices.slice(0, 10);
+
+  return (
+    <div className={`p-1 relative overflow-hidden ${glassCard}`}>
+      <div className="p-4 sm:p-6 md:p-8">
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-4">
+          <div className="min-w-0 w-full">
+            <h2 className="text-lg sm:text-xl font-bold text-slate-900 tracking-wide truncate">
+              {title}
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-600 mt-1 line-clamp-2">{subtitle}</p>
+          </div>
+          {choices.length > 10 && (
+            <button
+              onClick={onToggleShowAll}
+              className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-slate-100 border border-slate-200/60 hover:bg-slate-200 text-sm font-medium text-slate-800 transition-colors flex items-center justify-center gap-2 shrink-0"
+            >
+              {showAll ? "Show Less" : "View All"} <ChevronRight className={`w-4 h-4 transition-transform ${showAll ? 'rotate-90' : ''}`} />
+            </button>
+          )}
+        </div>
+
+        {choices.length === 0 ? (
+          <div className="py-8 text-center text-slate-500 font-medium">
+            No matching college choices found in this category.
+          </div>
+        ) : (
           <div className="overflow-x-auto -mx-4 sm:mx-0 px-4 sm:px-0">
             <table className="w-full text-left border-collapse min-w-[600px] sm:min-w-[700px]">
               <thead>
                 <tr className="border-b border-slate-200 text-slate-600 text-sm">
                   <th className="pb-4 font-medium pl-2">College Name</th>
                   <th className="pb-4 font-medium">Branch</th>
-                  <th className="pb-4 font-medium text-right">Prev. Cutoff</th>
-                  <th className="pb-4 font-medium text-right pr-2">Probability</th>
+                  <th className="pb-4 font-medium text-right">{isRank ? 'Prev. Rank' : 'Prev. Cutoff'}</th>
+                  <th className="pb-4 font-medium text-right pr-2">Chances</th>
                 </tr>
               </thead>
               <tbody className="text-sm">
-                {visiblePredictions.map((pred) => (
+                {visibleChoices.map((pred) => (
                   <tr key={pred.id} className="border-b border-slate-100 hover:bg-slate-50 transition-colors group">
                     <td className="py-4 pl-2">
                       <div className="flex items-center gap-3">
@@ -192,46 +256,43 @@ export default function Dashboard({ data }: { data: DashboardData }) {
                         {pred.branch}
                       </div>
                     </td>
-                    <td className="py-4 text-right font-mono text-slate-700">{pred.previousCutoff}</td>
+                    <td className="py-4 text-right font-mono text-slate-700">
+                      {isRank ? pred.previousRank?.toLocaleString() : pred.previousCutoff}
+                    </td>
                     <td className="py-4 text-right pr-2">
-                      <StatusPill status={pred.status} />
+                      <StatusPill status={statusType} />
                     </td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-        </div>
+        )}
       </div>
     </div>
   );
 }
 
-function StatusPill({ status }: { status: string }) {
+function StatusPill({ status }: { status: 'High' | 'Low' }) {
   let colorStyles = "";
   let glowStyles = "";
+  let label = "";
 
-  switch (status) {
-    case 'High':
-      colorStyles = "bg-emerald-500/10 text-emerald-400 border-emerald-500/20";
-      glowStyles = "shadow-[0_0_15px_-3px_rgba(16,185,129,0.3)]";
-      break;
-    case 'Mid':
-      colorStyles = "bg-amber-500/10 text-amber-400 border-amber-500/20";
-      glowStyles = "shadow-[0_0_15px_-3px_rgba(245,158,11,0.3)]";
-      break;
-    case 'Low':
-      colorStyles = "bg-rose-500/10 text-rose-400 border-rose-500/20";
-      glowStyles = "shadow-[0_0_15px_-3px_rgba(244,63,94,0.3)]";
-      break;
-    default:
-      colorStyles = "bg-slate-500/10 text-slate-400 border-slate-500/20";
+  if (status === 'High') {
+    colorStyles = "bg-emerald-500/10 text-emerald-600 border-emerald-500/20";
+    glowStyles = "shadow-[0_0_15px_-3px_rgba(16,185,129,0.3)]";
+    label = "Safe (≥ 80%)";
+  } else {
+    colorStyles = "bg-rose-500/10 text-rose-600 border-rose-500/20";
+    glowStyles = "shadow-[0_0_15px_-3px_rgba(244,63,94,0.3)]";
+    label = "Ambitious (< 80%)";
   }
 
   return (
     <span className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold border ${colorStyles} ${glowStyles}`}>
-      <span className={`w-1.5 h-1.5 rounded-full mr-2 ${status === 'High' ? 'bg-emerald-400' : status === 'Mid' ? 'bg-amber-400' : 'bg-rose-400'}`} />
-      {status}
+      <span className={`w-1.5 h-1.5 rounded-full mr-2 ${status === 'High' ? 'bg-emerald-400' : 'bg-rose-400'}`} />
+      {label}
     </span>
   );
 }
+

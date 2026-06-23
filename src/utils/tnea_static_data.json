@@ -1,0 +1,533 @@
+{
+  "districts": [
+    "Ariyalur",
+    "Chengalpattu",
+    "Chennai",
+    "Coimbatore",
+    "Cuddalore",
+    "Dharmapuri",
+    "Dindigul",
+    "Erode",
+    "Kallakurichi",
+    "Kanchipuram",
+    "Kanyakumari",
+    "Karur",
+    "Krishnagiri",
+    "Madurai",
+    "Mayiladuthurai",
+    "Nagapattinam",
+    "Namakkal",
+    "Nilgiris",
+    "Perambalur",
+    "Pudukkottai",
+    "Ramanathapuram",
+    "Ranipet",
+    "Salem",
+    "Sivaganga",
+    "Tenkasi",
+    "Thanjavur",
+    "Theni",
+    "Thoothukudi",
+    "Tiruchirappalli",
+    "Tirunelveli",
+    "Tirupathur",
+    "Tiruppur",
+    "Tiruvallur",
+    "Tiruvannamalai",
+    "Tiruvarur",
+    "Vellore",
+    "Viluppuram",
+    "Virudhunagar"
+  ],
+  "colleges": [
+    "2747",
+    "3",
+    "4975",
+    "A V C College of Engineering, Mannampandal, Mayiladuthurai, Nagapattinam-\n609305.",
+    "A V C College of Engineering, Mannampandal, Mayiladuthurai, Nagapattinam-\n609305..",
+    "A V S Engineering College, Military Road, Ammapet, Salem-636003.",
+    "AAA College of Engineering and Technology, Amathur Village, Sivakasi,\nVirudhunagar-626123.",
+    "Adhiparasakthi College of Engineering, G.B.Nagar, Kalavai, Arcot Taluk, Vellore\nDistrict-632506.",
+    "Adhiparasakthi Engineering College, Melmaruvathur, Cheyyur Taluk, Kancheepuram District-603319.",
+    "Adhiyamaan College of Engineering (Autonomous), Aeri Campus, Dr.M.G.R.Nagar, Hosur, Krishnagiri District-635109.",
+    "Adhiyamaan College of Engineering (Autonomous), Aeri Campus, Dr.M.G.R.Nagar, Hosur, Krishnagiri District-635109..",
+    "Agni College of Technology, Thalambur Off.Rajiv Gandhi Salai, Chengalpattu Taluk, Kancheepuram District-603103.",
+    "Agni College of Technology, Thalambur Off.Rajiv Gandhi Salai, Chengalpattu Taluk, Kancheepuram District-603103..",
+    "Alagappa Chettair Government College of Engineering and Technology (Autonomous)  Karaikudi  Sivagangai District 630004",
+    "Alagappa Chettair Government College of Engineering and Technology (Autonomous)  Karaikudi  Sivagangai District 630004.",
+    "Anand Institute of Higher Technology, Kalasalingam Nagar, Old Mahabalipuram Road, Kazhipattur Village, Chengalpattu Taluk, Kancheepuram District-603103.",
+    "Anand Institute of Higher Technology, Kalasalingam Nagar, Old Mahabalipuram Road, Kazhipattur Village, Chengalpattu Taluk, Kancheepuram District-603103..",
+    "Anjalai Ammal Mahalingam Engineering College, Kovilvenni, Thiruvarur-614403..",
+    "Anna University Regional Campus - Coimbatore  Maruthamalai Main Road Navavoor Bharathiyar University Post  Somayampalayam  Coimbatore District\n641046",
+    "Anna University Regional Campus - Madurai  Kanyakumari National Highway Keelakuilkudi  Madurai District 625019",
+    "Anna University Regional Campus - Tirunelveli  Trivandrum Road  Palayamkottai Tirunelveli District 627007",
+    "Anna University Regional Campus - Tirunelveli  Trivandrum Road  Palayamkottai Tirunelveli District 627007.",
+    "Annai Mira College of Engineering and Technology, Arappakkam Village, Arcot Road, Walaja Taluk, Vellore District-632517.",
+    "Annamalai University Faculty of Engineering and Technology Annamalai nagar\nCuddalore",
+    "Arasu Engineering College, Chennai Main Road, Thiruvisanallur - Village, Thiruvidaimaruthur - Taluk, Kumbakonam,Thanjavur-612501.",
+    "Arunachala College of Engineering for Women, Thanka Gardens, Manavilai, Vellichanthai, Nagercoil, Kanyakumari District-629203.",
+    "Arunachala College of Engineering for Women, Thanka Gardens, Manavilai, Vellichanthai, Nagercoil, Kanyakumari District-629203..",
+    "Asan Memorial College of Engineering and Technology, Asan Nagar, 9th kilometer, Chengalpattu - Mahabalipuram Highway, Post Box No.6, Chengalpattu-603001.",
+    "Bannari Amman Institute of Technology (Autonomous), Sathy-Bhavani Road, (State Highway), Alathukombai Post, Sathyamangalam (Taluk), Erode District-638401.",
+    "Bannari Amman Institute of Technology (Autonomous), Sathy-Bhavani Road, (State Highway), Alathukombai Post, Sathyamangalam (Taluk), Erode District-638401..",
+    "C Abdul Hakeem College of Engineering and Technology, Hakeem Nagar, Melvisharam, Vellore -632509..",
+    "C K College of Engineering and Technology, Jayaram Nagar, Chellangkuppam, Cuddalore-607003.",
+    "Central Electrochemical Research Institute CECRI)  Karaikudi  Sivagangai District 630006",
+    "Central Institute of Petrochemicals Engineering and Technology (Formerly Central Institute of Plastics Engineering and Technology) (CIPET)  Guindy  Chennai 600032",
+    "Central Institute of Petrochemicals Engineering and Technology (Formerly Central Institute of Plastics Engineering and Technology) (CIPET)  Guindy  Chennai 600032.",
+    "Chennai Institute of Technology (Autonomous), Puduper Village, Nandambakkam(Po), Chennai, Kanchipuram-600069.",
+    "Chennai Institute of Technology (Autonomous), Puduper Village, Nandambakkam(Po), Chennai, Kanchipuram-600069..",
+    "Chettinad College of Engineering and Technology, NH-67, Karur to Trichy Highways, Puliyur CF, Karur-639114.",
+    "Coimbatore Institute of Engineering and Technology (Autonomous), Vellimalaipattinam, Narasipuram Post, Thondamuthur Via, Coimbatore-641109.",
+    "Coimbatore Institute of Engineering and Technology (Autonomous), Vellimalaipattinam, Narasipuram Post, Thondamuthur Via, Coimbatore-641109...",
+    "Coimbatore Institute of Technology (Autonomous)  Civil Aerodrome Post Coimbatore District 641014",
+    "Dhaanish Ahmed Institute of Technology, Pitchanur Village, Coimbatore-641018.",
+    "Dhaanish Ahmed Institute of Technology, Pitchanur Village, Coimbatore-641018..",
+    "Dhanalakshmi Srinivasan Engineering College (Autonomous), Thuraiyur Road, Perambalur-621212.",
+    "Dhanalakshmi Srinivasan Engineering College (Autonomous), Thuraiyur Road, Perambalur-621212..",
+    "Dr G U Pope College of Engineering, Pope Nagar, Sawyerpuram, Thoothukudi-\n628251.",
+    "Dr Mahalingam College of Engineering and Technology (Autonomous), Mackkinaickenpatti Post, Udumalai Road, Pollachi, Coimbatore-642003.",
+    "Dr N G P Institute of Technology (Autonomous), Dr. N.G.P. Nagar, Kalapatti Road, Coimbatore-641048.",
+    "Dr Sivanthi aditanar College of Engineering, Tirunelveli Road, Tiruchendur, Thoothukudi-628215.",
+    "E G S Pillay Engineering College (Autonomous), Old Nagore Road, Nagore Post, Nagapattinam District-611002..",
+    "E G S Pillay Engineering College (Autonomous), Old Nagore Road, Nagore Post, Nagapattinam District-611002...",
+    "Easa College of Engineering and Technology, NH-47, Palakkad main Road, Navakkarai Post, Coimbatore-641105.",
+    "Easwari Engineering College (Autonomous), Bharathi Salai, Ramapuram, Chennai-\n600089.",
+    "Easwari Engineering College (Autonomous), Bharathi Salai, Ramapuram, Chennai-\n600089..",
+    "Einstein College of Engineering, Sir.C.V.Raman Nagar, Seethaparpanallur,\nTirunelveli-627012.",
+    "Er Perumal Manimekalai College of Engineering (Autonomous), 17th Km Hosur - Krishnagiri NH7, Nallaganakothapalli, Near Koneripalli, Hosur Taluk, Krishnagiri\nDistrict-635117.",
+    "Er Perumal Manimekalai College of Engineering (Autonomous), 17th Km Hosur - Krishnagiri NH7, Nallaganakothapalli, Near Koneripalli, Hosur Taluk, Krishnagiri\nDistrict-635117..",
+    "Excel Engineering College (Autonomous), NH-47 Salem Main Road, Sankari West Post, Tiruchengode Taluk, Pallakapalayam,  Namakkal District-637303..",
+    "Francis Xavier Engineering College (Autonomous), 103 G2, By Pass Road, Vannarpettai, Tirunelveli-627003.",
+    "Francis Xavier Engineering College (Autonomous), 10Latha Mathavan Engineering College, Latha Mathavan Nagar, Kidaripatti, Melur Taluk, Madurai-625301...G2, By Pass Road, Vannarpettai, Tirunelveli-627003.",
+    "G K M College of Engineering and Technology, G K M Nagar, Alappakkam-Mappedu Road, New Perugalathur, Chennai-600063..",
+    "Government College of Engineering  Chettikkarai Post  Dharmapuri District 635704",
+    "Government College of Engineering  Chettikkarai Post  Dharmapuri District 635704.",
+    "Government College of Engineering  Gandarvakottai Road  Sengipatti  Thanjavur District 613402",
+    "Government College of Engineering  Melachokkanathapuram  Bodinayakkanur Theni District 625582",
+    "Government College of Engineering  Srirangam  Sethurappatti  Tiruchirappalli\nDistrict 620012",
+    "Government College of Engineering  Tirunelveli District 627007.",
+    "Government College of Engineering (Autonomous)  Bargur  Krishnagiri District\n635104",
+    "Government College of Engineering (Autonomous)  Karuppur  Salem District\n636011",
+    "Government College of Engineering (Formerly Institute of Road and Transport Technology)  Vasavi College Post  Erode District 6Indra Ganesan College of Engineering, Madurai Main Road, Manikandam, Tiruchirappalli-620012.6",
+    "Government College of Engineering (Formerly Institute of Road and Transport Technology)  Vasavi College Post  Erode District 6Indra Ganesan College of Engineering, Madurai Main Road, Manikandam, Tiruchirappalli-620012.6.",
+    "Government College of Technology (Autonomous)  Thadagam Road  Coimbatore District 641013",
+    "Government College of Technology (Autonomous)  Thadagam Road  Coimbatore District 641013.",
+    "Hindusthan College of Engineering and Technology(Autonomous), Othakkalmandapam Village, Coimbatore South Taluk, Coimbatore District-641032.",
+    "Hindusthan Institute of Technology (Autonomous), Othakkalmandapam Post, Coimbatore-641032.",
+    "I F E T College of Engineering (Autonomous), IFET Nagar, Gangarampalayam, Valavanur Post, Villupuram District-605108.",
+    "I F E T College of Engineering (Autonomous), IFET Nagar, Gangarampalayam, Valavanur Post, Villupuram District-605108..",
+    "Indra Ganesan College of Engineering, Madurai Main Road, Manikandam, Tiruchirappalli-620012.",
+    "Info Institute of Engineering, S F No.194-200, N.H.209, Sathy Road, Sarakarsamakulam, Kovilpalayam, Coimbatore-641107.",
+    "Info Institute of Engineering, S F No.194-200, N.H.209, Sathy Road, Sarakarsamakulam, Kovilpalayam, Coimbatore-641107..",
+    "J J College of Engineering and Technology, Ammapettai, Poolankulathupatti Post, Tiruchirappalli-620009.",
+    "J J College of Engineering and Technology, Ammapettai, Poolankulathupatti Post, Tiruchirappalli-620009..",
+    "Jansons Institute of Technology, SF.NO.443/1,2, 442/1A & 442/1B Karumathampatty, Coimbatore-641659.",
+    "Jeppiaar Engineering College, Jeppiaar Nagar, Old Mammallapuram Road, Kanchipuram, Chennai-600119.",
+    "Jeppiaar Engineering College, Jeppiaar Nagar, Old Mammallapuram Road, Kanchipuram, Chennai-600119..",
+    "Jeppiaar Institute of Technology, Jeppiaar Nagar, Kunnam Village,Sriperumbudur Taluk, Kanchipuram-631604..",
+    "K C G college of Technology (Autonomous), Rajiv Gandhi Salai, Karapakkam,\nChennai-600097.",
+    "K C G college of Technology (Autonomous), Rajiv Gandhi Salai, Karapakkam,\nChennai-600097..",
+    "K P R Institute of Engineering and Technology (Autonomous), SF:204/2 & 204/4, Kollupalayam Village, Arasur Panchayat, Coimbatore-641407.",
+    "K Ramakrishnan College of Engineering (Autonomous), Kariyamanickam Road, Samayapuram, Tiruchirappalli-621112.",
+    "K Ramakrishnan College of Technology (Autonomous), Kariyamanickam Road, Mannachanallur Taluk, Tiruchirappalli-621112.",
+    "K S R College of Engineering (Autonomous), K S R Kalvi Nagar, Thokkavadi, Tiruchengode, Namakkal Dist-637215.",
+    "K S Rangasamy College of Technology (Autonomous), K.S.R Kalvi Nagar, Thokkavadi, Tiruchengode Tk, Namakkal-637215.",
+    "KGISL Institute of Technology, 365, KGISL Campus, Thudiyalur Road, Saravanampatti, Coimbatore-641035.",
+    "KGISL Institute of Technology, 365, KGISL Campus, Thudiyalur Road, Saravanampatti, Coimbatore-641035..",
+    "KIT - Kalaignarkarunanidhi Institute of Technology (Autonomous), S.F.No. 282,S.F.No. 283 Kannampalayam Post, Coimbatore-641402.",
+    "KIT - Kalaignarkarunanidhi Institute of Technology (Autonomous), S.F.No. 282,S.F.No. 28Latha Mathavan Engineering College, Latha Mathavan Nagar, Kidaripatti, Melur Taluk, Madurai-625301...Kannampalayam Post, Coimbatore-641402..",
+    "Kamaraj College of Engineering and Technology (Autonomous), S.P.G.C.Nagar Post Box12, K.Vellakulam, Virudhunagar-626001.",
+    "Karpagam College of Engineering (Autonomous), S.F.No.758,759,760 Othakkal Mandapam, Coimbatore -641032.",
+    "Karpagam Institute of Technology, S.F. NO. 247,248, L&T Bypass Road, Seerapalayam Village, Bodipalayam Post, Coimbatore-641105.",
+    "Kingston Engineering College, Chittoor Main Road, Chiristianpet Village, Mettukulam Panchayat, Katpadi Taluk, Vellore District-632059.",
+    "Knowledge Institute of Technology (Autonomous), KIOT Campus, Kakapalayam (PO), Salem-637504.",
+    "Kongu Engineering College (Autonomous), Perundurai Railway Station Road,Thoppupalayam,Perundurai, Erode-6Dhanalakshmi Srinivasan Engineering College (Autonomous), Thuraiyur Road, Perambalur-621212..2..",
+    "Kongu Engineering College (Autonomous), Perundurai Railway Station Road,Thoppupalayam,Perundurai, Erode-6Dhanalakshmi Srinivasan Engineering College (Autonomous), Thuraiyur Road, Perambalur-621212.2.",
+    "Kongunadu College of Engineering and Technology (Autonomous), Tholurpatti, Thottiam, Tiruchirappalli-621215.",
+    "Kumaraguru College of Technology (Autonomous), Chinnavedampatti, Coimbatore-\n641049..",
+    "Kumaraguru College of Technology (Autonomous), Chinnavedampatti, Coimbatore-641049.",
+    "Loyola ICAM College of Engineering and Technology, Loyola College Campus,\nChennai-600034.",
+    "Loyola ICAM College of Engineering and Technology, Loyola College Campus,\nChennai-600034..",
+    "M A M College of Engineering and Technology, Trichy-Chennai Trunk Road, Siruganur, Manachanallur Taluk, Tiruchirappalli-621105",
+    "M A M College of Engineering and Technology, Trichy-Chennai Trunk Road, Siruganur, Manachanallur Taluk, Tiruchirappalli-621105.",
+    "M Kumarasamy College of Engineering (Autonomous), Thalavapalayam Post,Punjai Thottakkurichi Village, Karur Tk, Karur-639113.",
+    "M R K Institute of Technology, Nattarmangalam Post, Kattumannarkoil, Cuddalore-608301.",
+    "Mailam Engineering College, Mailam, Tindivanam Taluk, Villupuram District-\n604304.",
+    "Mailam Engineering College, Mailam, Tindivanam Taluk, Villupuram District-\n604304..",
+    "Mailam Engineering College, Mailam, Tindivanam Taluk, Villupuram District-604304.",
+    "Meenakshi Sundararajan Engineering College, C/O I.I.E.T Society No.363, Arcot Road, Kodambakkam, Chennai-600024.",
+    "Meenakshi Sundararajan Engineering College, C/O I.I.E.T Society No.363, Arcot Road, Kodambakkam, Chennai-600024...",
+    "Mepco Schlenk Engineering College (Autonomous), Sivakasi,Mepco Engineering College Post,Virudhunagar District-626005.",
+    "Misrimal Navajee Munoth Jain Engineering College, Guru Marudhar Kesari Building, Jyothi Nagar, Thorapakkam, Chennai-600097.",
+    "Nadar Saraswathi College of Engineering and Technology, Vadapudupatti, Annanji Post, Theni -625531.",
+    "Nandha College of Technology, 235, Chennimalaipalayam Road, Pitchandampalayam Post, Veppampalayam Village, Erode-6Dhanalakshmi Srinivasan Engineering College (Autonomous), Thuraiyur Road, Perambalur-621212..2.",
+    "Nandha College of Technology, 235, Chennimalaipalayam Road, Pitchandampalayam Post, Veppampalayam Village, Erode-6Dhanalakshmi Srinivasan Engineering College (Autonomous), Thuraiyur Road, Perambalur-621212.2.",
+    "Narayanaguru College of Engineering, Chittadavu, Manjalumoodu, Vilavancode Taluk, Kuzhithurai, Kanyakumari District-629151..",
+    "National Engineering College (Autonomous), K.R. Nagar, Nalattinputhur, Kovilpatti, Tuticorin District-628503.",
+    "Nehru Institute of Engineering and Technology, Nehru Gardens, Thirumalayampalayam (Post), Coimbatore-641105.",
+    "Nehru Institute of Engineering and Technology, Nehru Gardens, Thirumalayampalayam (Post), Coimbatore-641105..",
+    "Nehru Institute of Technology (Autonomous), Jawahar Gardens, Kaliapuram, Thirumalayampalayam, Coimbatore-641105.",
+    "P A College of Engineering and Technology (Autonomous), Palladam Road, Pollachi, Coimbatore Dt.-642002.",
+    "P T Lee Chengalvaraya Naicker College of Engineering and Technology, Oovery, Veliyur Post, Kanchipuram District-631502.",
+    "P T Lee Chengalvaraya Naicker College of Engineering and Technology, Oovery, Veliyur Post, Kanchipuram District-631502..",
+    "PSG College of Technology (Autonomous)  Peelamedu  Coimbatore District 641004",
+    "PSG Institute of Technology and Applied Research, Avinashi Road,Neelambur, Sulur,Coimbatore -641062.",
+    "PSNA College of Engineering and Technology (Autonomous), Kothandaraman Nagar, Muthanampatti (PO), Dindigul-624622.",
+    "PSNA College of Engineering and Technology (Autonomous), Kothandaraman Nagar, Muthanampatti (PO), Dindigul-624622..",
+    "Paavai Engineering College (Autonomous), NH-7, Paavai Nagar, Pachal, Namakkal-\n6K Ramakrishnan College of Technology (Autonomous), Kariyamanickam Road, Mannachanallur Taluk, Tiruchirappalli-621112.8.",
+    "Paavai Engineering College (Autonomous), NH-7, Paavai Nagar, Pachal, Namakkal-\n6K Ramakrishnan College of Technology (Autonomous), Kariyamanickam Road, Mannachanallur Taluk, Tiruchirappalli-621112.8..",
+    "Panimalar Engineering College (Autonomous), Bangalore Trunk Road, NazarathPet, Varadharajapuram, Poonamallee, Thiruvallur (DT), Chennai-600123.",
+    "Panimalar Engineering College (Autonomous), Bangalore Trunk Road, NazarathPet, Varadharajapuram, Poonamallee, Thiruvallur (DT), Chennai-600123..",
+    "Pavendar Bharathidasan College of Engineering and Technology, Thanjai Natarajan Nagar, Opp. to Bharathidasan University, Pudukkottai Main Raod, Mathur,\nKulathur, Pudukkottai-622515.",
+    "Ponjesly College of Engineering, Near Parvathipuram, Alamparai, Veturnimadam Post, Nagercoil-629003.",
+    "Ponjesly College of Engineering, Near Parvathipuram, Alamparai, Veturnimadam Post, Nagercoil-629003..",
+    "R M D Engineering College (Autonomous), R.S.M. Nagar, Gummidipoondi Taluk, Kavaraipettai,  Thiruvallur-601206.",
+    "R M K College of Engineering and Technology (Autonomous), R.S.M. Nagar, Puduvoyal, Gummidipoondi Taluk, Thiruvallur District-601206.",
+    "R M K College of Engineering and Technology (Autonomous), R.S.M. Nagar, Puduvoyal, Gummidipoondi Taluk, Thiruvallur District-601206..",
+    "R M K Engineering College (Autonomous), R.S.M. Nagar, Kavaraipettai, Gummidipoondi Taluk, Thiruvallur-601206.",
+    "R P Sarathy Institute of Technology (formerly Narasu's Sarathy Institute of Technology), Poosaripatty(PO), Omalur Taluk, Salem-636305",
+    "R P Sarathy Institute of Technology (formerly Narasu's Sarathy Institute of Technology), Poosaripatty(PO), Omalur Taluk, Salem-636305.",
+    "R V S College of Engineering and Technology, Kumaran Kottam Campus, Kannampalayam Post, Coimbatore-641402.",
+    "R V S College of Engineering and Technology, Kumaran Kottam Campus, Kannampalayam Post, Coimbatore-641402..",
+    "RAMCO Institute of Technology, North Venganallur Village, Krishnapuram Panchayat, Rajapalayam, Virudhunagar-626117.",
+    "Rajalakshmi Engineering College  (Autonomous), Rajalakshmi Nagar, Thandalam, Kanchipuram, Chennai-602105.",
+    "Rajalakshmi Institute of Technology (Autonomous), Bangalore Highway Road, Kuthambakkam, Chennai-600124.",
+    "Rathinam Technical Campus (Autonomous), Rathinam Techzone Campus, Pollachi Road, Eachanari, Coimbatore-641021.",
+    "Rathinam Technical Campus (Autonomous), Rathinam Techzone Campus, Pollachi Road, Eachanari, Coimbatore-641021...",
+    "Rohini College of Engineering and Technology, Palkumlam, Variyoor Post, Kanyakumari-629401.",
+    "Rohini College of Engineering and Technology, Palkumlam, Variyoor Post, Kanyakumari-629401..",
+    "S A Engineering College (Autonomous), Poonamallee- Avadi Road, Thiruverkadu Post, Tiruvallur, Chennai-600077.",
+    "S A Engineering College (Autonomous), Poonamallee- Avadi Road, Thiruverkadu Post, Tiruvallur, Chennai-600077..",
+    "SNS College of Engineering (Autonomous), Sathy Main Road, Kurumbapalayam Post, Coimbatore-641107.",
+    "SNS College of Engineering (Autonomous), Sathy Main Road, Kurumbapalayam Post, Coimbatore-641107..",
+    "SNS College of Technology (Autonomous), Sathy Main Road, Vazhiyampalayam, Saravanampatti Post, Coimbatore-641035.",
+    "SNS College of Technology (Autonomous), Sathy Main Road, Vazhiyampalayam, Saravanampatti Post, Coimbatore-641035..",
+    "SRM Madurai College for Engineering and Technology (formerly Madurai Institute of Engineering and Technology), Pottapalayam Village, Manamadurai Taluk, Sivagangai District-630611.",
+    "SRM Madurai College for Engineering and Technology (formerly Madurai Institute of Engineering and Technology), Pottapalayam Village, Manamadurai Taluk, Sivagangai District-630611..",
+    "SRM TRP Engineering College, Irungalur, Manachanallur Taluk, Tiruchirappalli-\n621105.",
+    "SRM Valliammai Engineering College (Autonomous), S.R.M. Nagar, Kattankulathur, Chengalpattu, Kancheepuram, Chennai-603203.",
+    "SRM Valliammai Engineering College (Autonomous), S.R.M. Nagar, Kattankulathur, Chengalpattu, Kancheepuram, Chennai-603203..",
+    "Saranathan College of Engineering, Venkateswara Nagar, Edamalaipattipudur Post, Panjappur Village, Srirangam Taluk, Tiruchirappalli-620012.",
+    "Saranathan College of Engineering, Venkateswara Nagar, Edamalaipattipudur Post, Panjappur Village, Srirangam Taluk, Tiruchirappalli-620012..",
+    "Saveetha Engineering College (Autonomous), Saveetha Nagar, Thandalam Post, Sriperumbudur Taluk, Kancheepuram District-602105.",
+    "Saveetha Engineering College (Autonomous), Saveetha Nagar, Thandalam Post, Sriperumbudur Taluk, Kancheepuram District-602105..",
+    "School of Architecture and Planning, Anna University, Chennai 600025",
+    "Sona College of Technology (Autonomous), Sona Nagar, Thiagarajar Polytechnic College Road, Suramangalam (P.O),Salem District-636005.",
+    "Sri Eshwar College of Engineering (Autonomous), Kondampatti Post, Vadasithur Via, Coimbatore-641202.",
+    "Sri Eshwar College of Engineering (Autonomous), Kondampatti Post, Vadasithur Via, Coimbatore-641202..",
+    "Sri Krishna College of Engineering and Technology (Autonomous), Sugunapuram, Kuniamuthur Post, Coimbatore-641008.",
+    "Sri Krishna College of Technology (Autonomous), Kovaipudur Post, Coimbatore-\n641042.",
+    "Sri Krishna College of Technology (Autonomous), Kovaipudur Post, Coimbatore-\n641042..",
+    "Sri Ramakrishna College of Engineering, Sri Saradha Nagar, NH - 45, Perambalur-\n621113.",
+    "Sri Ramakrishna Engineering College (Autonomous), Vattamalaipalayam, NGGO Colony Post,  Coimbatore-641022.",
+    "Sri Ramakrishna Engineering College (Autonomous), Vattamalaipalayam, NGGO Colony Post,  Coimbatore-641022..",
+    "Sri Sai Ram Engineering College (Autonomous), Sai Leo Nagar, Poonthandalam Village, Dharkast Post, West Tambram, Kanchipuram, Chennai-600044.",
+    "Sri Sai Ram Institute of Technology (Autonomous), Sai Leo Nagar, Dharkast Road, West Tambaram, Kanchipuram, Chennai-600044.",
+    "Sri Sai Ram Institute of Technology (Autonomous), Sai Leo Nagar, Dharkast Road, West Tambaram, Kanchipuram, Chennai-600044..",
+    "Sri Sai Ranganathan Engineering College , Viraliyur Post, Thondamuthur(via), Coimbatore-641109..",
+    "Sri Sivasubramaniya Nadar College of Engineering (Autonomous), Rajiv Gandhi Salai (OMR), Kalavakkam,Kanchipuram District-603110.",
+    "Sri Venkateswara College of Engineering (Autonomous), Post Bag No.3, Pennalur, Sriperumbudur, Kanchipuram-602105.",
+    "Sri Venkateswara College of Engineering (Autonomous), Post Bag No.3, Pennalur, Sriperumbudur, Kanchipuram-602105...",
+    "Sri Venkateswaraa College of Technology, Sirukulathur, Vadakal Village, Mathur Post, Sriperumbhudur, Kanchipuram-602105.",
+    "Sri Vidya College of Engineering and Technology, Sivakasi Main Road, P.Kumaralingapuram, Virudhunagar-626005.",
+    "Sri Vidya College of Engineering and Technology, Sivakasi Main Road, P.Kumaralingapuram, Virudhunagar-626005..",
+    "St Joseph's College of Engineering (Autonomous), Jeppiaar Nagar, Old Mamallapuram Road, Kanchipuram, Chennai-600119.",
+    "St Joseph's College of Engineering (Autonomous), Jeppiaar Nagar, Old Mamallapuram Road, Kanchipuram, Chennai-600119..",
+    "St Joseph's Institute of Technology (Autonomous), Jeppiaar Nagar, Old Mamallapuram Road, Kanchipuram, Chennai-600119.",
+    "St Xavier's Catholic College of Engineering (Autonomous), Chunkankadai, Kanyakumari District, Nagercoil-629003.",
+    "Syed Ammal Engineering College, Dr. E.M.Abdullah Campus, Lanthai, Achunthanvayal Post, Ramanathapuram-623502.",
+    "Syed Ammal Engineering College, Dr. E.M.Abdullah Campus, Lanthai, Achunthanvayal Post, Ramanathapuram-623502..",
+    "Tagore Engineering College, Rathinamangalam, Vandalur, Kanchipuram, Chennai-\n600127.",
+    "Thanthai Periyar Government Institute of Technology  Bagayam  Vellore District\n632002",
+    "Theni Kammavar Sangam College of Technology, Theni Main road, Koduvilarpatti (PO), Veerapandi(Via), Theni District-625534.",
+    "Thiagarajar College of Engineering (Autonomous) Tirupparankundram  Madurai District 625015",
+    "Thiagarajar College of Engineering (Autonomous) Tirupparankundram  Madurai District 625015.",
+    "University College of Engineering  Ariyalur  Kathankudikadu Village  Thelur Post Ariyalur District 621704",
+    "University College of Engineering  Kancheepuram  Ponnerikarai Campus  NH4 Chennai-Bangalore Highway  Karaipettai Village & Post  Kancheepuram District\n631552",
+    "University College of Engineering  Ramanathapuram  Pullangudi  Ramanathapuram District 623513",
+    "University College of Engineering  Tindivanam  Melpakkam  Tindivanam  Villupuram District 604001",
+    "University College of Engineering  Tiruchirappalli  (Bharathidasan Institute of Technology)  Tiruchirappalli District 620024",
+    "University College of Engineering  Villupuram  Kakuppam  Villupuram District\n605103",
+    "University Departments of Anna University  Chennai - ACT Campus  Sardar Patel Road  Guindy  Chennai 600 025",
+    "University Departments of Anna University  Chennai - CEG Campus  Sardar Patel Road  Guindy  Chennai 600 025",
+    "University Departments of Anna University  Chennai - MIT Campus  Chrompet Tambaram Taluk  Chengalpattu District 600 044",
+    "V S B College of Engineering Technical Campus, S.F. No.91/2A,91/2B,252, 253/1, Solavampalayam Village, Kinathukadavu, Pollachi Taluk, Coimbatore District-\n642109.",
+    "V S B Engineering College (Autonomous), N.H.67, Covai Road, Karudayampalayam (Village & Post), Aravakurichi (TK), Karur-639111.",
+    "V S B Engineering College (Autonomous), N.H.67, Covai Road, Karudayampalayam (Village & Post), Aravakurichi (TK), Karur-639111..",
+    "Vel Tech High Tech Dr Rangarajan Dr Sakunthala Engineering College (Autonomous), No. 60, Veltech Road, Avadi, Morai, Thiruvallur-600062.",
+    "Vel Tech Multi Tech Dr Rangarajan Dr Sakunthala Engineering College (Autonomous), 42, Veltech Road, Avadi, Morai, Thiruvallur-600062.",
+    "Velalar College of Engineering and Technology (Autonomous), Perundurai Road Thindal Post, Erode-638012..",
+    "Velalar College of Engineering and Technology (Autonomous), Perundurai Road Thindal Post, Erode-6A V C College of Engineering, Mannampandal, Mayiladuthurai, Nagapattinam-\n609305.2.",
+    "Velammal College of Engineering and Technology (Autonomous), Velammal Nagar, Viraganoor, Madurai -625009..",
+    "Velammal Engineering College (Autonomous), Velammal Nagar, Ambattur-Redhills Road, Surapet, Thiruvallur, Chennai-600066.",
+    "Vivekanandha College of Engineering for Women (Autonomous), Sathiyanaickenpalayam Village, Elayampalayam, Tiruchengode, Namakkal District-\n637205.",
+    "Vivekanandha College of Engineering for Women (Autonomous), Sathiyanaickenpalayam Village, Elayampalayam, Tiruchengode, Namakkal District-\n637205.."
+  ],
+  "branches": [
+    {
+      "code": "AD",
+      "name": "Artificial Intelligence and Data Science"
+    },
+    {
+      "code": "AE",
+      "name": "Aeronautical Engineering"
+    },
+    {
+      "code": "AG",
+      "name": "Agricultural Engineering"
+    },
+    {
+      "code": "AL",
+      "name": "Artificial Intelligence and Machine Learning"
+    },
+    {
+      "code": "AM",
+      "name": "Automobile Engineering"
+    },
+    {
+      "code": "AO",
+      "name": "Aerospace Engineering"
+    },
+    {
+      "code": "AS",
+      "name": "Aero Space Engineering"
+    },
+    {
+      "code": "AT",
+      "name": "Architecture"
+    },
+    {
+      "code": "AU",
+      "name": "Automobile Engineering"
+    },
+    {
+      "code": "BM",
+      "name": "Biomedical Engineering"
+    },
+    {
+      "code": "BP",
+      "name": "Bio Pharmaceutical Technology"
+    },
+    {
+      "code": "BS",
+      "name": "Biological Sciences and Bioengineering"
+    },
+    {
+      "code": "BT",
+      "name": "Biotechnology"
+    },
+    {
+      "code": "BY",
+      "name": "Bio Technology"
+    },
+    {
+      "code": "CB",
+      "name": "Computer Science and Business Systems"
+    },
+    {
+      "code": "CC",
+      "name": "Chemical and Electrochemical Engineering"
+    },
+    {
+      "code": "CD",
+      "name": "Computer Science and Design"
+    },
+    {
+      "code": "CE",
+      "name": "Civil Engineering"
+    },
+    {
+      "code": "CF",
+      "name": "Civil and Structural Engineering"
+    },
+    {
+      "code": "CG",
+      "name": "Ceramic Technology"
+    },
+    {
+      "code": "CH",
+      "name": "Chemical Engineering"
+    },
+    {
+      "code": "CI",
+      "name": "Computer Science and Engineering (IoT)"
+    },
+    {
+      "code": "CJ",
+      "name": "Computer Science and Engineering (Cyber Security)"
+    },
+    {
+      "code": "CL",
+      "name": "Computer Science and Engineering (Data Science)"
+    },
+    {
+      "code": "CM",
+      "name": "Computer Science and Engineering (AI & ML)"
+    },
+    {
+      "code": "CN",
+      "name": "Computer Science and Engineering (Networks)"
+    },
+    {
+      "code": "CO",
+      "name": "Computer and Communication Engineering"
+    },
+    {
+      "code": "CS",
+      "name": "Computer Science and Engineering"
+    },
+    {
+      "code": "CW",
+      "name": "Computer Science and Technology"
+    },
+    {
+      "code": "EA",
+      "name": "Electrical Engineering"
+    },
+    {
+      "code": "EC",
+      "name": "Electronics and Communication Engineering"
+    },
+    {
+      "code": "EE",
+      "name": "Electrical and Electronics Engineering"
+    },
+    {
+      "code": "EF",
+      "name": "Electronics and Instrumentation Engineering"
+    },
+    {
+      "code": "EI",
+      "name": "Electronics and Instrumentation Engineering"
+    },
+    {
+      "code": "EL",
+      "name": "Electronics and Telecommunication Engineering"
+    },
+    {
+      "code": "EM",
+      "name": "Electronics and Communication (VLSI Design)"
+    },
+    {
+      "code": "EV",
+      "name": "Environmental Engineering"
+    },
+    {
+      "code": "EY",
+      "name": "Energy Engineering"
+    },
+    {
+      "code": "FT",
+      "name": "Food Technology"
+    },
+    {
+      "code": "FY",
+      "name": "Fashion Technology"
+    },
+    {
+      "code": "GI",
+      "name": "Geoinformatics"
+    },
+    {
+      "code": "IB",
+      "name": "Industrial Biotechnology"
+    },
+    {
+      "code": "IE",
+      "name": "Instrumentation and Control Engineering"
+    },
+    {
+      "code": "IM",
+      "name": "Information Technology"
+    },
+    {
+      "code": "IT",
+      "name": "Information Technology"
+    },
+    {
+      "code": "IX",
+      "name": "Industrial Engineering"
+    },
+    {
+      "code": "ME",
+      "name": "Mechanical Engineering"
+    },
+    {
+      "code": "MF",
+      "name": "Manufacturing Engineering"
+    },
+    {
+      "code": "MN",
+      "name": "Mining Engineering"
+    },
+    {
+      "code": "MS",
+      "name": "Material Science and Engineering"
+    },
+    {
+      "code": "MT",
+      "name": "Metallurgical Engineering"
+    },
+    {
+      "code": "MY",
+      "name": "Mechatronics Engineering"
+    },
+    {
+      "code": "MZ",
+      "name": "Medical Electronics"
+    },
+    {
+      "code": "PA",
+      "name": "Plastic Technology"
+    },
+    {
+      "code": "PH",
+      "name": "Pharmaceutical Technology"
+    },
+    {
+      "code": "PM",
+      "name": "Petrochemical Technology"
+    },
+    {
+      "code": "PP",
+      "name": "Petroleum Engineering"
+    },
+    {
+      "code": "PR",
+      "name": "Production Engineering"
+    },
+    {
+      "code": "PS",
+      "name": "Polymer Technology"
+    },
+    {
+      "code": "PT",
+      "name": "Paper and Pulp Technology"
+    },
+    {
+      "code": "RA",
+      "name": "Robotics and Automation"
+    },
+    {
+      "code": "RM",
+      "name": "Robotics and Mechatronics"
+    },
+    {
+      "code": "RP",
+      "name": "Rubber and Plastic Technology"
+    },
+    {
+      "code": "SB",
+      "name": "Structural Engineering"
+    },
+    {
+      "code": "SC",
+      "name": "Safety and Fire Engineering"
+    },
+    {
+      "code": "TX",
+      "name": "Textile Technology"
+    }
+  ]
+}

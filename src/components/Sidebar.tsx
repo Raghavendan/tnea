@@ -3,7 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { LayoutDashboard, School, Award, History, MapPin } from 'lucide-react';
+import { LayoutDashboard, School, Award, History, MapPin, Home } from 'lucide-react';
 import Image from 'next/image';
 
 const navItems = [
@@ -39,6 +39,15 @@ export default function Sidebar() {
         </Link>
 
         <nav className="space-y-2">
+          <Link
+            href="/"
+            className="flex items-center gap-3 px-4 py-3 rounded-xl font-medium text-slate-600 hover:bg-blue-50/80 hover:text-blue-700 transition-all duration-200"
+          >
+            <Home className="w-5 h-5 text-slate-400" />
+            Back to Home
+          </Link>
+          <div className="h-px bg-slate-200/60 my-2" />
+
           {navItems.map((item) => {
             const isActive = currentView === item.view;
             const Icon = item.icon;
@@ -76,6 +85,13 @@ export default function Sidebar() {
 
       {/* Mobile Bottom Navigation */}
       <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-white/90 backdrop-blur-2xl border-t border-slate-200/80 z-50 px-1 py-2 flex justify-between items-center shadow-[0_-10px_40px_rgba(0,0,0,0.05)] pb-safe overflow-x-auto hide-scrollbar">
+        <Link
+          href="/"
+          className="flex flex-col items-center justify-center p-2 min-w-[72px] rounded-2xl text-slate-400 hover:text-slate-600 hover:bg-slate-50 transition-all duration-300"
+        >
+          <Home className="w-5 h-5 mb-1 stroke-2" />
+          <span className="text-[10px] leading-tight text-center font-medium">Home</span>
+        </Link>
         {navItems.map((item) => {
           const isActive = currentView === item.view;
           const Icon = item.icon;

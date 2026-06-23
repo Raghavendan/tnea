@@ -12,6 +12,8 @@ interface SearchParams {
   cutoff?: string;
   college?: string;
   district?: string;
+  branch?: string;
+  maxMarks?: string;
   rank?: string;
   view?: string;
 }
@@ -27,21 +29,35 @@ async function fetchPredictions(params: SearchParams, supabase: any) {
 
   for (const year of years) {
     for (const round of rounds) {
-      queries.push(
-        supabase.from(`Round_${round}_${year}`).select('*')
-          .gte('"AGGR\nMARK"', studentCutoff - 10).lte('"AGGR\nMARK"', studentCutoff + 5)
-          .eq('"COMMU\nNITY"', community).limit(100)
-      );
-      queries.push(
-        supabase.from(`Round_${round}_${year}`).select('*')
-          .gte('"AGGR MARK"', studentCutoff - 10).lte('"AGGR MARK"', studentCutoff + 5)
-          .eq('"COMMUNITY"', community).limit(100)
-      );
-      queries.push(
-        supabase.from(`Round_${round}_${year}`).select('*')
-          .gte('aggr_mark', studentCutoff - 10).lte('aggr_mark', studentCutoff + 5)
-          .eq('community', community).limit(100)
-      );
+      let q1 = supabase.from(`Round_${round}_${year}`).select('*')
+        .gte('"AGGR\nMARK"', studentCutoff - 10).lte('"AGGR\nMARK"', studentCutoff + 5)
+        .eq('"COMMU\nNITY"', community);
+      let q2 = supabase.from(`Round_${round}_${year}`).select('*')
+        .gte('"AGGR MARK"', studentCutoff - 10).lte('"AGGR MARK"', studentCutoff + 5)
+        .eq('"COMMUNITY"', community);
+      let q3 = supabase.from(`Round_${round}_${year}`).select('*')
+        .gte('aggr_mark', studentCutoff - 10).lte('aggr_mark', studentCutoff + 5)
+        .eq('community', community);
+
+      if (params.district) {
+        q1 = q1.ilike('"COLLEGE\nNAME"', `%${params.district}%`);
+        q2 = q2.ilike('"COLLEGE NAME"', `%${params.district}%`);
+        q3 = q3.ilike('college_name', `%${params.district}%`);
+      }
+      if (params.college) {
+        q1 = q1.ilike('"COLLEGE\nNAME"', `%${params.college}%`);
+        q2 = q2.ilike('"COLLEGE NAME"', `%${params.college}%`);
+        q3 = q3.ilike('college_name', `%${params.college}%`);
+      }
+      if (params.branch) {
+        q1 = q1.eq('"BRANCH\nCODE"', params.branch);
+        q2 = q2.eq('"BRANCH CODE"', params.branch);
+        q3 = q3.eq('branch_code', params.branch);
+      }
+
+      queries.push(q1.limit(100));
+      queries.push(q2.limit(100));
+      queries.push(q3.limit(100));
     }
   }
 
@@ -64,34 +80,37 @@ async function fetchPredictions(params: SearchParams, supabase: any) {
     });
   });
 
-  const allPredictions = Array.from(collegeMap.values()).map(p => {
-    const diff = studentCutoff - p.previousCutoff;
-    let status = 'Mid';
-    if (diff >= 1) status = 'High';
-    else if (diff <= -1) status = 'Low';
-    return { ...p, status };
-  }).sort((a, b) => b.previousCutoff - a.previousCutoff);
+  const allPredictions = Array.from(collegeMap.values());
 
-  const highSafe = allPredictions.filter(p => p.status === 'High').slice(0, 4);
-  const moderate = allPredictions.filter(p => p.status === 'Mid').slice(0, 3);
-  const lowReach = allPredictions.filter(p => p.status === 'Low').slice(0, 3);
-  let predictions = [...highSafe, ...moderate, ...lowReach];
+  const safeChoices = allPredictions
+    .filter(p => p.previousCutoff <= studentCutoff)
+    .sort((a, b) => b.previousCutoff - a.previousCutoff)
+    .map(p => ({ ...p, status: 'High' }));
 
-  if (predictions.length < 10) {
-    const usedIds = new Set(predictions.map(p => p.id));
-    const remaining = allPredictions.filter(p => !usedIds.has(p.id));
-    predictions = [...predictions, ...remaining.slice(0, 10 - predictions.length)];
-  }
+  const ambitiousChoices = allPredictions
+    .filter(p => p.previousCutoff > studentCutoff && p.previousCutoff <= studentCutoff + 5)
+    .sort((a, b) => a.previousCutoff - b.previousCutoff)
+    .map(p => ({ ...p, status: 'Low' }));
 
   let admissionOdds = 0;
   let trendsData: { name: string; '2024': number }[] = [];
   let topMatch = { college: "No Matches Found", branch: "" };
 
-  if (predictions.length > 0) {
-    const best = predictions[0];
+  if (safeChoices.length > 0) {
+    const best = safeChoices[0];
     topMatch = { college: best.college, branch: best.branch };
     const diff = studentCutoff - best.previousCutoff;
-    admissionOdds = Math.min(98, Math.max(15, Math.round(75 + diff * 12)));
+    admissionOdds = Math.min(98, Math.max(80, Math.round(85 + diff * 3)));
+    trendsData = [
+      { name: 'Round 1', '2024': best.previousCutoff + 1.2 },
+      { name: 'Round 2', '2024': best.previousCutoff },
+      { name: 'Round 3', '2024': best.previousCutoff - 2.5 },
+    ];
+  } else if (ambitiousChoices.length > 0) {
+    const best = ambitiousChoices[0];
+    topMatch = { college: best.college, branch: best.branch };
+    const diff = studentCutoff - best.previousCutoff;
+    admissionOdds = Math.min(79, Math.max(15, Math.round(75 + diff * 10)));
     trendsData = [
       { name: 'Round 1', '2024': best.previousCutoff + 1.2 },
       { name: 'Round 2', '2024': best.previousCutoff },
@@ -108,7 +127,7 @@ async function fetchPredictions(params: SearchParams, supabase: any) {
       chemistry: Number(params.chemistry) || 0,
       cutoff: studentCutoff,
     },
-    topMatch, admissionOdds, trendsData, predictions
+    topMatch, admissionOdds, trendsData, safeChoices, ambitiousChoices
   };
 }
 
@@ -151,22 +170,35 @@ async function fetchCollegePredictions(params: SearchParams, supabase: any) {
     });
   });
 
-  const predictions = Array.from(collegeMap.values()).map(p => {
-    const diff = studentCutoff - p.previousCutoff;
-    let status = 'Mid';
-    if (diff >= 1) status = 'High';
-    else if (diff <= -1) status = 'Low';
-    return { ...p, status };
-  }).sort((a, b) => b.previousCutoff - a.previousCutoff);
+  const allPredictions = Array.from(collegeMap.values());
+
+  const safeChoices = allPredictions
+    .filter(p => p.previousCutoff <= studentCutoff)
+    .sort((a, b) => b.previousCutoff - a.previousCutoff)
+    .map(p => ({ ...p, status: 'High' }));
+
+  const ambitiousChoices = allPredictions
+    .filter(p => p.previousCutoff > studentCutoff && p.previousCutoff <= studentCutoff + 5)
+    .sort((a, b) => a.previousCutoff - b.previousCutoff)
+    .map(p => ({ ...p, status: 'Low' }));
 
   let admissionOdds = 0;
   let trendsData: { name: string; '2024': number }[] = [];
   let topMatch = { college: actualCollegeName, branch: "All Branches" };
 
-  if (predictions.length > 0) {
-    const best = predictions[0];
+  if (safeChoices.length > 0) {
+    const best = safeChoices[0];
     const diff = studentCutoff - best.previousCutoff;
-    admissionOdds = Math.min(98, Math.max(15, Math.round(75 + diff * 12)));
+    admissionOdds = Math.min(98, Math.max(80, Math.round(85 + diff * 3)));
+    trendsData = [
+      { name: 'Round 1', '2024': best.previousCutoff + 1.2 },
+      { name: 'Round 2', '2024': best.previousCutoff },
+      { name: 'Round 3', '2024': best.previousCutoff - 2.5 },
+    ];
+  } else if (ambitiousChoices.length > 0) {
+    const best = ambitiousChoices[0];
+    const diff = studentCutoff - best.previousCutoff;
+    admissionOdds = Math.min(79, Math.max(15, Math.round(75 + diff * 10)));
     trendsData = [
       { name: 'Round 1', '2024': best.previousCutoff + 1.2 },
       { name: 'Round 2', '2024': best.previousCutoff },
@@ -185,7 +217,7 @@ async function fetchCollegePredictions(params: SearchParams, supabase: any) {
       chemistry: Number(params.chemistry) || 0,
       cutoff: studentCutoff,
     },
-    topMatch, admissionOdds, trendsData, predictions, isCollegeSearch: true, searchedCollege: actualCollegeName
+    topMatch, admissionOdds, trendsData, safeChoices, ambitiousChoices, isCollegeSearch: true, searchedCollege: actualCollegeName
   };
 }
 
@@ -227,24 +259,39 @@ async function fetchDistrictPredictions(params: SearchParams, supabase: any) {
     });
   });
 
-  const predictions = Array.from(collegeMap.values()).map(p => {
-    const diff = studentCutoff - p.previousCutoff;
-    let status = 'Mid';
-    if (diff >= 1) status = 'High';
-    else if (diff <= -1) status = 'Low';
-    return { ...p, status };
-  }).sort((a, b) => b.previousCutoff - a.previousCutoff);
+  const allPredictions = Array.from(collegeMap.values());
+
+  const safeChoices = allPredictions
+    .filter(p => p.previousCutoff <= studentCutoff)
+    .sort((a, b) => b.previousCutoff - a.previousCutoff)
+    .map(p => ({ ...p, status: 'High' }));
+
+  const ambitiousChoices = allPredictions
+    .filter(p => p.previousCutoff > studentCutoff && p.previousCutoff <= studentCutoff + 5)
+    .sort((a, b) => a.previousCutoff - b.previousCutoff)
+    .map(p => ({ ...p, status: 'Low' }));
 
   let admissionOdds = 0;
   let trendsData: { name: string; '2024': number }[] = [];
   let topMatch = { college: `Top Match in ${actualDistrict}`, branch: "All Branches" };
 
-  if (predictions.length > 0) {
-    const best = predictions[0];
+  if (safeChoices.length > 0) {
+    const best = safeChoices[0];
     topMatch.college = best.college;
     topMatch.branch = best.branch;
     const diff = studentCutoff - best.previousCutoff;
-    admissionOdds = Math.min(98, Math.max(15, Math.round(75 + diff * 12)));
+    admissionOdds = Math.min(98, Math.max(80, Math.round(85 + diff * 3)));
+    trendsData = [
+      { name: 'Round 1', '2024': best.previousCutoff + 1.2 },
+      { name: 'Round 2', '2024': best.previousCutoff },
+      { name: 'Round 3', '2024': best.previousCutoff - 2.5 },
+    ];
+  } else if (ambitiousChoices.length > 0) {
+    const best = ambitiousChoices[0];
+    topMatch.college = best.college;
+    topMatch.branch = best.branch;
+    const diff = studentCutoff - best.previousCutoff;
+    admissionOdds = Math.min(79, Math.max(15, Math.round(75 + diff * 10)));
     trendsData = [
       { name: 'Round 1', '2024': best.previousCutoff + 1.2 },
       { name: 'Round 2', '2024': best.previousCutoff },
@@ -263,7 +310,7 @@ async function fetchDistrictPredictions(params: SearchParams, supabase: any) {
       chemistry: Number(params.chemistry) || 0,
       cutoff: studentCutoff,
     },
-    topMatch, admissionOdds, trendsData, predictions, isCollegeSearch: true, searchedCollege: `${actualDistrict} District`
+    topMatch, admissionOdds, trendsData, safeChoices, ambitiousChoices, isCollegeSearch: true, searchedCollege: `${actualDistrict} District`
   };
 }
 
@@ -273,7 +320,6 @@ async function fetchRankPredictions(params: SearchParams, supabase: any) {
   const studentRank = parseInt(params.rank);
   const community = params.community;
 
-  // For rank, we filter by cutoff +/- 20 to ensure we find related rows in text format without complex casting
   const rounds = [1, 2, 3];
   const years = [2024, 2025, 2026, 2027, 2028, 2029, 2030];
   const queries: any[] = [];
@@ -315,35 +361,46 @@ async function fetchRankPredictions(params: SearchParams, supabase: any) {
       let rowRank = parseInt(rankStr);
       if (isNaN(rowRank)) rowRank = 0;
       
-      if (rowRank === 0) return; // Skip if rank is not available
+      if (rowRank === 0) return;
       
       const key = `${colName}-${branch}`;
-      // Keep best (lowest) rank
       if (!collegeMap.has(key) || rowRank < collegeMap.get(key).previousRank) {
         collegeMap.set(key, { id: key, college: colName, branch: branch, previousCutoff: mark, previousRank: rowRank });
       }
     });
   });
 
-  const predictions = Array.from(collegeMap.values()).map(p => {
-    // Rank difference: studentRank - prevRank. If studentRank is much higher (e.g. 50000 vs 10000), odds are low.
-    const diff = studentRank - p.previousRank;
-    let status = 'Mid';
-    if (diff <= -500) status = 'High'; // Student rank is better (lower)
-    else if (diff >= 500) status = 'Low';
-    return { ...p, status };
-  }).sort((a, b) => a.previousRank - b.previousRank);
+  const allPredictions = Array.from(collegeMap.values());
+
+  const safeChoices = allPredictions
+    .filter(p => p.previousRank >= studentRank)
+    .sort((a, b) => a.previousRank - b.previousRank)
+    .map(p => ({ ...p, status: 'High' }));
+
+  const ambitiousChoices = allPredictions
+    .filter(p => p.previousRank < studentRank && p.previousRank >= studentRank - 10000)
+    .sort((a, b) => b.previousRank - a.previousRank)
+    .map(p => ({ ...p, status: 'Low' }));
 
   let admissionOdds = 0;
   let trendsData: { name: string; '2024': number }[] = [];
   let topMatch = { college: "No Matches Found", branch: "" };
 
-  if (predictions.length > 0) {
-    const best = predictions[0];
+  if (safeChoices.length > 0) {
+    const best = safeChoices[0];
     topMatch = { college: best.college, branch: best.branch };
     const diff = studentRank - best.previousRank;
-    // Calculate odds using rank diff
-    admissionOdds = Math.min(98, Math.max(15, Math.round(75 - (diff / 200))));
+    admissionOdds = Math.min(98, Math.max(80, Math.round(85 - (diff / 200))));
+    trendsData = [
+      { name: 'Round 1', '2024': best.previousCutoff + 1.2 },
+      { name: 'Round 2', '2024': best.previousCutoff },
+      { name: 'Round 3', '2024': best.previousCutoff - 2.5 },
+    ];
+  } else if (ambitiousChoices.length > 0) {
+    const best = ambitiousChoices[0];
+    topMatch = { college: best.college, branch: best.branch };
+    const diff = studentRank - best.previousRank;
+    admissionOdds = Math.min(79, Math.max(15, Math.round(75 - (diff / 200))));
     trendsData = [
       { name: 'Round 1', '2024': best.previousCutoff + 1.2 },
       { name: 'Round 2', '2024': best.previousCutoff },
@@ -360,7 +417,7 @@ async function fetchRankPredictions(params: SearchParams, supabase: any) {
       chemistry: Number(params.chemistry) || 0,
       cutoff: studentCutoff,
     },
-    topMatch, admissionOdds, trendsData, predictions, isCollegeSearch: true, searchedCollege: `Rank: ${studentRank}`
+    topMatch, admissionOdds, trendsData, safeChoices, ambitiousChoices, isCollegeSearch: true, searchedCollege: `Rank: ${studentRank}`
   };
 }
 
