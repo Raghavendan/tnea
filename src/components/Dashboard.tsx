@@ -6,6 +6,7 @@ import {
   RadialBarChart, RadialBar, PolarAngleAxis
 } from 'recharts';
 import { User, BookOpen, Target, TrendingUp, ChevronRight, Activity, MapPin } from 'lucide-react';
+import { useRouter, usePathname, useSearchParams } from 'next/navigation';
 
 const glassCard = "bg-white/70 backdrop-blur-xl border border-slate-200/60 rounded-3xl shadow-[0_30px_60px_-15px_rgba(0,0,0,0.1),_0_0_40px_-10px_rgba(59,130,246,0.1)] transition-all duration-500 ease-out hover:-translate-y-2 hover:shadow-[0_40px_70px_-15px_rgba(0,0,0,0.2),_0_0_60px_-15px_rgba(59,130,246,0.2)] hover:border-slate-300/60 text-slate-900";
 
@@ -37,12 +38,28 @@ export interface DashboardData {
   ambitiousChoices: PredictionItem[];
   isCollegeSearch?: boolean;
   searchedCollege?: string;
+  view?: string;
+  selectedYear?: string;
 }
 
 export default function Dashboard({ data }: { data: DashboardData }) {
-  const { studentProfile, topMatch, admissionOdds, trendsData, safeChoices = [], ambitiousChoices = [] } = data;
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+
+  const { studentProfile, topMatch, admissionOdds, trendsData, safeChoices = [], ambitiousChoices = [], view, selectedYear } = data;
   const [showAllSafe, setShowAllSafe] = useState(false);
   const [showAllAmbitious, setShowAllAmbitious] = useState(false);
+
+  const handleYearChange = (yr: string) => {
+    const params = new URLSearchParams(searchParams.toString());
+    if (yr === 'now') {
+      params.delete('year');
+    } else {
+      params.set('year', yr);
+    }
+    router.push(`${pathname}?${params.toString()}`);
+  };
 
   const gaugeData = [{ name: 'Odds', value: admissionOdds, fill: 'url(#colorUv)' }];
   const isRank = data.searchedCollege?.startsWith('Rank:') || false;
@@ -51,6 +68,34 @@ export default function Dashboard({ data }: { data: DashboardData }) {
     <div className="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-6 relative min-w-0">
       {/* Decorative ambient light */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-blue-500/10 rounded-full blur-[120px] pointer-events-none" />
+
+      {/* Year Selector Tab Bar */}
+      {view === 'previous-year' && (
+        <div className={`md:col-span-12 p-6 flex flex-col sm:flex-row justify-between items-center gap-4 ${glassCard}`}>
+          <div className="min-w-0 flex-1">
+            <h2 className="text-lg font-bold text-slate-900">Select Previous Year Data</h2>
+            <p className="text-sm text-slate-600 mt-1">Toggle between historical cutoffs to see predictions based on specific years or both combined.</p>
+          </div>
+          <div className="flex gap-2 p-1.5 bg-slate-100/80 rounded-2xl border border-slate-200/60 shrink-0">
+            {['2024', '2025', 'now'].map((yr) => {
+              const isActive = (selectedYear || 'now') === yr;
+              return (
+                <button
+                  key={yr}
+                  onClick={() => handleYearChange(yr)}
+                  className={`px-5 py-2.5 rounded-xl text-sm font-semibold transition-all select-none capitalize ${
+                    isActive
+                      ? 'bg-gradient-to-r from-blue-600 to-blue-500 text-white shadow-md shadow-blue-500/25'
+                      : 'text-slate-600 hover:text-blue-600'
+                  }`}
+                >
+                  {yr}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
 
       {/* Student Profile Panel (Col-span 3) */}
       <div className={`md:col-span-3 flex flex-col p-4 sm:p-6 relative overflow-hidden ${glassCard}`}>

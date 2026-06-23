@@ -16,6 +16,7 @@ interface SearchParams {
   maxMarks?: string;
   rank?: string;
   view?: string;
+  year?: string;
 }
 
 async function fetchPredictions(params: SearchParams, supabase: any) {
@@ -24,7 +25,12 @@ async function fetchPredictions(params: SearchParams, supabase: any) {
   const community = params.community;
 
   const rounds = [1, 2, 3];
-  const years = [2024, 2025, 2026, 2027, 2028, 2029, 2030];
+  let years = [2024, 2025];
+  if (params.year === '2024') {
+    years = [2024];
+  } else if (params.year === '2025') {
+    years = [2025];
+  }
   const queries: any[] = [];
 
   for (const year of years) {
@@ -138,7 +144,12 @@ async function fetchCollegePredictions(params: SearchParams, supabase: any) {
   const collegeSearchTerm = `%${params.college}%`;
 
   const rounds = [1, 2, 3];
-  const years = [2024, 2025, 2026, 2027, 2028, 2029, 2030];
+  let years = [2024, 2025];
+  if (params.year === '2024') {
+    years = [2024];
+  } else if (params.year === '2025') {
+    years = [2025];
+  }
   const queries: any[] = [];
 
   for (const year of years) {
@@ -228,7 +239,12 @@ async function fetchDistrictPredictions(params: SearchParams, supabase: any) {
   const districtSearchTerm = `%${params.district}%`;
 
   const rounds = [1, 2, 3];
-  const years = [2024, 2025, 2026, 2027, 2028, 2029, 2030];
+  let years = [2024, 2025];
+  if (params.year === '2024') {
+    years = [2024];
+  } else if (params.year === '2025') {
+    years = [2025];
+  }
   const queries: any[] = [];
 
   for (const year of years) {
@@ -321,7 +337,12 @@ async function fetchRankPredictions(params: SearchParams, supabase: any) {
   const community = params.community;
 
   const rounds = [1, 2, 3];
-  const years = [2024, 2025, 2026, 2027, 2028, 2029, 2030];
+  let years = [2024, 2025];
+  if (params.year === '2024') {
+    years = [2024];
+  } else if (params.year === '2025') {
+    years = [2025];
+  }
   const queries: any[] = [];
 
   for (const year of years) {
@@ -460,10 +481,11 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
 
   const supabaseAdmin = createAdminClient();
   const view = resolvedParams.view || 'general';
+  const selectedYear = resolvedParams.year || 'now';
 
   if (view === 'general') {
     const dashboardData = await fetchPredictions(resolvedParams, supabaseAdmin);
-    return dashboardData ? <Dashboard data={dashboardData} /> : <div>Failed to load data</div>;
+    return dashboardData ? <Dashboard data={{ ...dashboardData, view, selectedYear }} /> : <div>Failed to load data</div>;
   }
   
   if (view === 'college') {
@@ -472,7 +494,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
       return <SearchableDropdown type="college" colleges={collegeList} />;
     }
     const dashboardData = await fetchCollegePredictions(resolvedParams, supabaseAdmin);
-    return dashboardData ? <Dashboard data={dashboardData} /> : <div>Failed to load data</div>;
+    return dashboardData ? <Dashboard data={{ ...dashboardData, view, selectedYear }} /> : <div>Failed to load data</div>;
   }
 
   if (view === 'district') {
@@ -480,7 +502,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
       return <SearchableDropdown type="district" />;
     }
     const dashboardData = await fetchDistrictPredictions(resolvedParams, supabaseAdmin);
-    return dashboardData ? <Dashboard data={dashboardData} /> : <div>Failed to load data</div>;
+    return dashboardData ? <Dashboard data={{ ...dashboardData, view, selectedYear }} /> : <div>Failed to load data</div>;
   }
 
   if (view === 'rank') {
@@ -493,12 +515,12 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
       );
     }
     const dashboardData = await fetchRankPredictions(resolvedParams, supabaseAdmin);
-    return dashboardData ? <Dashboard data={dashboardData} /> : <div>Failed to load data</div>;
+    return dashboardData ? <Dashboard data={{ ...dashboardData, view, selectedYear }} /> : <div>Failed to load data</div>;
   }
 
   if (view === 'previous-year') {
     const dashboardData = await fetchPreviousYearCutoff(resolvedParams, supabaseAdmin);
-    return dashboardData ? <Dashboard data={dashboardData} /> : <div>Failed to load data</div>;
+    return dashboardData ? <Dashboard data={{ ...dashboardData, view, selectedYear }} /> : <div>Failed to load data</div>;
   }
 
   return <div>Unknown view selected.</div>;
