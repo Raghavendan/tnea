@@ -18,6 +18,9 @@ export const metadata: Metadata = {
   icons: {
     icon: "/TNEA_LOGO.webp",
   },
+  verification: {
+    google: "UdgicsBThkDXJRYj-Gif2dirXuGdujXecwCRlRebS-4",
+  },
 };
 
 export default function RootLayout({
